@@ -1,0 +1,19 @@
+# Render Blueprint — New → Blueprint → select this repo.
+# SQLite + uploads live on a persistent disk, which requires a paid instance type.
+services:
+  - type: web
+    name: ember
+    runtime: docker
+    plan: starter
+    healthCheckPath: /healthz
+    disk:
+      name: ember-data
+      mountPath: /data
+      sizeGB: 5
+    envVars:
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SEED_DEMO
+        value: "1"   # set to 0 to launch with no demo profiles
